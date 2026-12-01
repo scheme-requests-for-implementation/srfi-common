@@ -331,9 +331,11 @@ and add recipients."
                   (message_footer . "")
                   (moderate . 6)
                   (name . ,list-name)
+                  (original_sender_mode . 0)
                   (restrict_post_lists . ,(list->vector
                                            (list list-name
                                                  "srfi-auto-subscribe")))
+                  (rewrite_sender . #true)
                   (subs_memberview . ""))))
     (disp "Creating mailing list '" list-name "'.")
     (let* ((response (simplelists-create-list list-name params))
@@ -495,8 +497,8 @@ digits."
          (getters (map cdr columns))
          (max-h (fold max 0 (map length headers)))
          (col (lambda (lines getter)
-                (let* ((pad (make-list (- max-h (length lines)) ""))
-                       (w (fold max 0 (map string-length lines))))
+                (let ((pad (make-list (- max-h (length lines)) ""))
+                      (w (fold max 0 (map string-length lines))))
                   (each (string-join-lines
                          (append pad
 				 lines
@@ -507,6 +509,25 @@ digits."
     (newline)
     (disp "The account-wide default for rewrite_sender (used when mailing list is set to \"inherit\") is not available via API.")
     (disp "Check the Simplelists web UI for the account default.")))
+
+(define-command (simplelists-enable-dmarc)
+  "Enable DMARC From-rewriting on all mailing lists."
+  (let ((lists (simplelists-get-all-lists)))
+    (for-each
+     (lambda (list-config)
+       (let ((list-name (alist-ref 'name list-config ""))
+             (already-enabled (alist-ref 'rewrite_sender list-config #false)))
+         (cond
+          (already-enabled
+           (disp "  " list-name ": already enabled."))
+          (else
+           (disp "  " list-name ": enabling...")
+           (simplelists-update-list-form list-name "rewrite_sender" (list "1"))
+           (simplelists-update-list-form
+            list-name "original_sender_mode" (list "0"))
+           (disp "  " list-name ": done.")))))
+     lists)
+    (disp "Finished.")))
 
 (define-command (simplelists-get number)
   "Get mailing list configuration for SRFI with given number."

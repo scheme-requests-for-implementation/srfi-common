@@ -2185,7 +2185,10 @@
 	<path stroke='rgb(  0,   0,   0)'  d='M551.28,412.80 L551.28,361.87 L552.96,361.87 L552.96,412.80 L551.28,412.80 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
 		<polygon fill = 'rgb(  0,   0,   0)' points = '552.96,412.80 554.65,412.80 554.65,368.57 552.96,368.57 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M552.96,412.80 L552.96,368.58 L554.64,368.58 L554.64,412.80 L552.96,412.80 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M552.96,412.80 L552.96,368.58 L554.64,368.58 L554.64,412.80 L552.96,412.80 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '558.01,412.80 559.70,412.80 559.70,370.25 558.01,370.25 '/>
+	</g>
+	<path stroke='rgb(  0,   0,   0)'  d='M558.01,412.80 L558.01,370.26 L559.69,370.26 L559.69,412.80 L558.01,412.80 Z  '/></g>
 	</g>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>

@@ -1,4 +1,9 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Scheme Requests for Implementation</title><link>https://srfi.schemers.org/</link><description>Updates to SRFI documents</description><language>en-US</language><webMaster>srfi@speechcode.com (Arthur A. Gleckler)</webMaster><atom:link href="https://srfi.schemers.org/srfi.rss" rel="self" type="application/rss+xml"></atom:link><item><title>SRFI 289: Unordered sets and bags</title><link>https://srfi.schemers.org/srfi-289/</link><guid>https://srfi.schemers.org/srfi-289</guid><description>SRFI 289 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>    &lt;p>Sets and bags (also known as multisets) are unordered
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Scheme Requests for Implementation</title><link>https://srfi.schemers.org/</link><description>Updates to SRFI documents</description><language>en-US</language><webMaster>srfi@speechcode.com (Arthur A. Gleckler)</webMaster><atom:link href="https://srfi.schemers.org/srfi.rss" rel="self" type="application/rss+xml"></atom:link><item><title>SRFI 282: Additional R7RS (Type) Predicates</title><link>https://srfi.schemers.org/srfi-282/</link><guid>https://srfi.schemers.org/srfi-282</guid><description>SRFI 282 is now in &lt;em>final&lt;/em> status.&lt;blockquote>&lt;p>
+  Types and entities deserve predicates so that their user can
+  meaningfully understand what they are dealing with, and usefully
+  dispatch on them in their code.  However, some R&lt;sup>7&lt;/sup>RS
+  “types” have no respective predicates.  This SRFI defines them.
+&lt;/p>&lt;/blockquote></description><dc:creator>Artyom Bologov</dc:creator><pubDate>Mon, 30 Nov 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 289: Unordered sets and bags</title><link>https://srfi.schemers.org/srfi-289/</link><guid>https://srfi.schemers.org/srfi-289</guid><description>SRFI 289 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>    &lt;p>Sets and bags (also known as multisets) are unordered
       collections that contain only objects of a type given by a
       collection’s SRFI 128 comparator.  Every element of a set is
       unique (in the sense of the set’s comparator), but bags can
@@ -102,17 +107,12 @@ execution semantics recommendations for test runner implementers.&lt;/p>&lt;/blo
   different timezones.
 &lt;/p>&lt;/blockquote></description><dc:creator>Peter McGoron (steward, corresponding author), John Cowan (original design), Daphne Preston-Kendal (design and specification), and Arvydas Silanskas (implementation)</dc:creator><pubDate>Sun, 20 Sep 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 284: define-typed</title><link>https://srfi.schemers.org/srfi-284/</link><guid>https://srfi.schemers.org/srfi-284</guid><description>SRFI 284 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>&lt;p>This SRFI defines the forms &lt;code>define-typed&lt;/code> and &lt;code>define-typed*&lt;/code> for creating procedures with checked type boundaries. It allows checking the arguments and/or the return value or values with simple predicate procedures and raises exceptions on usage when they don’t match. The form &lt;code>define-typed*&lt;/code> supports keyword and optional arguments. For ad-hoc procedures for map or fold, it also provides &lt;code>lambda-typed&lt;/code> and &lt;code>lambda-typed*&lt;/code>. The implementation for Guile is optimized to allow the compiler to use the predicates as guarantees to create more optimized code and provides type information for runtime introspection that supports &lt;a href="https://srfi.schemers.org/srfi-283/srfi-283.html">SRFI 283&lt;/a>.&lt;/p>&lt;/blockquote></description><dc:creator>Arne Babenhauserheide</dc:creator><pubDate>Fri, 18 Sep 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 283: (Type-)Check Introspection</title><link>https://srfi.schemers.org/srfi-283/</link><guid>https://srfi.schemers.org/srfi-283</guid><description>SRFI 283 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>&lt;p>
   This SRFI focuses on the introspection and type inference sides of typing / checking.
-  It provides several useful procedures deriving types / checks for arbitrary data.
-  &lt;a>procedure-checks-of&lt;/a> and &lt;a>check-of&lt;/a> work with checks, as in SRFI 253.
-  &lt;a>procedure-types-of&lt;/a> and &lt;a>type-of&lt;/a> work with implementation-specific types.
-  &lt;a>type->check&lt;/a> allows to turn implementation-specific types into portable checks,
-  while &lt;a>check->sexp&lt;/a> provides a way to serialize opaque checks into more readable s-expressions.
-&lt;/p>&lt;/blockquote></description><dc:creator>Artyom Bologov</dc:creator><pubDate>Wed, 16 Sep 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 282: Additional R7RS (Type) Predicates</title><link>https://srfi.schemers.org/srfi-282/</link><guid>https://srfi.schemers.org/srfi-282</guid><description>SRFI 282 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>&lt;p>
-  Types and entities deserve predicates so that their user can
-  meaningfully understand what they are dealing with, and usefully
-  dispatch on them in their code.  However, some R&lt;sup>7&lt;/sup>RS
-  “types” have no respective predicates.  This SRFI defines them.
-&lt;/p>&lt;/blockquote></description><dc:creator>Artyom Bologov</dc:creator><pubDate>Tue, 15 Sep 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 277: Cyclic ports</title><link>https://srfi.schemers.org/srfi-277/</link><guid>https://srfi.schemers.org/srfi-277</guid><description>SRFI 277 is now in &lt;em>final&lt;/em> status.&lt;blockquote>    &lt;p>Cyclic ports are like infinite string and bytevector input ports:
+  It provides procedures deriving types / checks for arbitrary data.
+  &lt;code>procedure-checks-of&lt;/code> and &lt;code>check-of&lt;/code> work with checks, as in SRFI 253.
+  &lt;code>procedure-types-of&lt;/code> and &lt;code>type-of&lt;/code> work with implementation-specific types.
+  &lt;code>type->check&lt;/code> allows to turn implementation-specific types into portable checks,
+  while &lt;code>check->sexp&lt;/code> provides a way to serialize opaque checks into more readable s-expressions.
+&lt;/p>&lt;/blockquote></description><dc:creator>Artyom Bologov</dc:creator><pubDate>Wed, 16 Sep 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 277: Cyclic ports</title><link>https://srfi.schemers.org/srfi-277/</link><guid>https://srfi.schemers.org/srfi-277</guid><description>SRFI 277 is now in &lt;em>final&lt;/em> status.&lt;blockquote>    &lt;p>Cyclic ports are like infinite string and bytevector input ports:
       they produce the elements of a given sequence repeatedly, forever.
       While their intended use is as reusable seeds for SRFI 271 random
       ports, they are also useful whenever a repeating sequence of one
@@ -138,14 +138,13 @@ equivalent code is also equivalently correct in terms of handling
 of error cases (i.e. including all type checks done
 automatically by the pattern matcher). However, using extension
 syntax should not cause this principle to be violated (provided the
-extension syntax is appropriately implemented).&lt;/p>&lt;/blockquote></description><dc:creator>Daphne Preston-Kendal</dc:creator><pubDate>Mon, 31 Aug 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 280: Monads</title><link>https://srfi.schemers.org/srfi-280/</link><guid>https://srfi.schemers.org/srfi-280</guid><description>SRFI 280 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>&lt;p>
-  Monads are a fundamental concept in functional programming. Schemers
-  have been using them for a long time, albeit with ad hoc constructions only
-  meant for specific monads. This SRFI deals with monads generally by
-  extending Scheme with first-class monad objects and adding Haskell-like
-  syntax for composing monadic computations. The API is minimal and the
-  implementation trivial.
-&lt;/p>&lt;/blockquote></description><dc:creator>Hernán Ibarra Mejia</dc:creator><pubDate>Sun, 30 Aug 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 274: Extended List Conversion Procedures</title><link>https://srfi.schemers.org/srfi-274/</link><guid>https://srfi.schemers.org/srfi-274</guid><description>SRFI 274 is now in &lt;em>final&lt;/em> status.&lt;blockquote>&lt;p>
+extension syntax is appropriately implemented).&lt;/p>&lt;/blockquote></description><dc:creator>Daphne Preston-Kendal</dc:creator><pubDate>Mon, 31 Aug 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 280: Monads</title><link>https://srfi.schemers.org/srfi-280/</link><guid>https://srfi.schemers.org/srfi-280</guid><description>SRFI 280 is now in &lt;em>draft&lt;/em> status.&lt;blockquote>&lt;p>Monads are tools used by functional programmers to switch between different
+computational paradigms. Global state (mutable or immutable), nondeterminism,
+and optional return values, are but a few of the ways in which monads can
+transform computations. Schemers have been using monads for long, albeit with
+ad hoc constructions only meant for specific monads. This SRFI deals with
+monads generally by extending Scheme with first-class monad objects and with
+syntactic constructs to define and compose monadic computations.&lt;/p>&lt;/blockquote></description><dc:creator>Hernán Ibarra Mejia</dc:creator><pubDate>Sun, 30 Aug 2026 12:00:00 -0800</pubDate></item><item><title>SRFI 274: Extended List Conversion Procedures</title><link>https://srfi.schemers.org/srfi-274/</link><guid>https://srfi.schemers.org/srfi-274</guid><description>SRFI 274 is now in &lt;em>final&lt;/em> status.&lt;blockquote>&lt;p>
   A set of modest extensions to list conversion and list copying procedures
   is proposed that aligns them with other conversion and copying procedures
   and allows for some operations on dotted and circular lists (collectively
