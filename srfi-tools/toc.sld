@@ -203,7 +203,8 @@
               (else (loop (+ i 1) (cdr entries))))))
 
     (define (heading-positions raw-html)
-      "Find the character offset of every heading start tag in the raw HTML string."
+      "Find the character offset of every heading start tag in the raw HTML
+string."
       (let ((in (open-input-string raw-html)))
         (parameterize ((html-parser-position 0))
           (let loop ((acc '()))
@@ -228,13 +229,14 @@
       "Return the whitespace from the start of the line to pos."
       (substring str (line-start str pos) pos))
 
-    (define (generate-toc-html indent tree)
-      "Generate TOC HTML as a string.  All heading ids must already be assigned."
+    (define (generate-toc-html indent tree list-tag)
+      "Generate TOC HTML as a string.  All heading ids must already be
+assigned."
       (with-output-to-string
         (lambda ()
           (disp indent "<h2 id=\"toc\">Table of contents</h2>")
           (let display-list ((indent indent) (items tree))
-            (disp indent "<ul>")
+            (disp indent "<" list-tag ">")
             (let ((indent (string-append indent "  ")))
               (for-each
                (lambda (item)
@@ -253,7 +255,7 @@
                             (display-list indent (cdr item)))
                           (disp indent "</li>")))))
                items))
-            (disp indent "</ul>")))))
+            (disp indent "</" list-tag ">")))))
 
     (define (apply-edits str edits)
       "Apply a list of (start end . replacement) edits to a string.
@@ -275,20 +277,63 @@ Edits are sorted back-to-front so earlier offsets stay valid."
              (cons* (+ pos 3) (+ pos 3)
                     (string-append " id=\"" slug "\"")))))
 
+    (define (parse-existing-toc raw start bound)
+      "Tokenize the existing TOC section between start and bound.
+Return two values: the list tag (\"ol\" or \"ul\") and the position
+after the line that closes the outermost list element."
+      (let* ((section (substring raw start bound))
+             (slen (string-length section))
+             (in (open-input-string section)))
+        (parameterize ((html-parser-position 0))
+          (let skip-to-list ()
+            (let ((tok (read-html-token in)))
+              (cond ((eqv? 'eof (car tok))
+                     (values "ul" bound))
+		    ((and (eqv? 'start (car tok))
+			  (memv (cadr tok) '(ol ul)))
+                     (let ((list-tag (symbol->string (cadr tok))))
+                       (let find-close ((depth 1))
+			 (let ((tok (read-html-token in)))
+			   (cond ((eqv? 'eof (car tok))
+				  (values list-tag bound))
+				 ((and (eqv? 'start (car tok))
+				       (memv (cadr tok) '(ol ul)))
+				  (find-close (+ depth 1)))
+				 ((and (eqv? 'end (car tok))
+				       (memv (cdr tok) '(ol ul)))
+				  (if (= depth 1)
+				      (let ((rel (html-parser-position)))
+					(values
+					 list-tag
+					 (let scan ((i rel))
+					   (cond ((>= i slen) (+ start slen))
+						 ((char=? (string-ref section i)
+							  #\newline)
+						  (+ start i 1))
+						 (else (scan (+ i 1)))))))
+				      (find-close (- depth 1))))
+				 (else (find-close depth)))))))
+		    (else (skip-to-list))))))))
+
     (define (toc-section-edit raw positions index tree insert?)
       "Build an edit that inserts or replaces the TOC section."
       (let* ((pos (list-ref positions index))
              (indent (line-indent raw pos))
-             (toc (generate-toc-html indent tree))
-             (start (line-start raw pos))
-             (end (if insert?
-                      start
-                      (line-start
-                       raw
-                       (if (< (+ index 1) (length positions))
-                           (list-ref positions (+ index 1))
-                           (string-length raw))))))
-        (list (cons* start end (string-append toc "\n")))))
+             (start (line-start raw pos)))
+        (if insert?
+            (let ((toc (generate-toc-html indent tree "ul")))
+              (list (cons* start start (string-append toc "\n"))))
+            (let-values (((list-tag end)
+                          (parse-existing-toc
+                           raw
+			   start
+                           (line-start
+                            raw
+                            (if (< (+ index 1) (length positions))
+                                (list-ref positions (+ index 1))
+                                (string-length raw))))))
+              (let ((toc (generate-toc-html indent tree list-tag)))
+                (list (cons* start end toc)))))))
 
     (define (eol-crlf? str)
       "Detect the end-of-line convention used in a string."
