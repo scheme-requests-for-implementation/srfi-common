@@ -52,21 +52,29 @@
               (else (loop (cdr body))))))
 
     (define (headings elem)
-      (if (not (pair? elem))
-          '()
-          (let ((level (heading-level (car elem))))
-            (if level
-                (let* ((attrs (sxml-attributes elem))
-                       (id-pair (assoc 'id attrs))
-                       (id (or (and id-pair (cadr id-pair))
-                               (heading-anchor-name elem))))
-                  (list (make-heading level
-                                      (string-trim-both
-                                       (sxml-body-as-string elem))
-                                      id
-				      #f
-				      (and (assoc 'data-toc attrs) #t))))
-                (append-map headings (sxml-body elem))))))
+      (let recur ((elem elem) (section-id #f))
+        (if (not (pair? elem))
+            '()
+            (let ((level (heading-level (car elem))))
+              (if level
+                  (let* ((attrs (sxml-attributes elem))
+                         (id-pair (assoc 'id attrs))
+                         (id (or (and id-pair (cadr id-pair))
+                                 (heading-anchor-name elem)
+                                 section-id)))
+                    (list (make-heading level
+                                        (string-trim-both
+                                         (sxml-body-as-string elem))
+                                        id
+                                        #f
+                                        (and (assoc 'data-toc attrs) #t))))
+                  (let ((section-id
+                         (if (memv (car elem) '(section div))
+                             (let ((id-pair (assoc 'id (sxml-attributes elem))))
+                               (if id-pair (cadr id-pair) section-id))
+                             section-id)))
+                    (append-map (lambda (child) (recur child section-id))
+                                (sxml-body elem))))))))
 
     (define (headings->tree/values hs)
       (let deeper ((level #f) (hs hs))
