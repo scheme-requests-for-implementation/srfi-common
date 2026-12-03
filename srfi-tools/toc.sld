@@ -69,7 +69,7 @@
                                         #f
                                         (and (assoc 'data-toc attrs) #t))))
                   (let ((section-id
-                         (if (memv (car elem) '(section div))
+                         (if (memv (car elem) '(div section nav))
                              (let ((id-pair (assoc 'id (sxml-attributes elem))))
                                (if id-pair (cadr id-pair) section-id))
                              section-id)))
