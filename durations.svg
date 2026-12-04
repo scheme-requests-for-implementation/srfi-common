@@ -2153,6 +2153,9 @@
 		<polygon fill = 'rgb(  0,   0,   0)' points = '529.42,412.80 531.11,412.80 531.11,210.74 529.42,210.74 '/>
 	</g>
 	<path stroke='rgb(  0,   0,   0)'  d='M529.42,412.80 L529.42,210.75 L531.10,210.75 L531.10,412.80 L529.42,412.80 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '531.10,412.80 532.79,412.80 532.79,232.57 531.10,232.57 '/>
+	</g>
+	<path stroke='rgb(  0,   0,   0)'  d='M531.10,412.80 L531.10,232.58 L532.78,232.58 L532.78,412.80 L531.10,412.80 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
 		<polygon fill = 'rgb(  0,   0,   0)' points = '532.78,412.80 534.48,412.80 534.48,357.38 532.78,357.38 '/>
 	</g>
 	<path stroke='rgb(  0,   0,   0)'  d='M532.78,412.80 L532.78,357.39 L534.47,357.39 L534.47,412.80 L532.78,412.80 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
