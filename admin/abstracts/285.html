@@ -1,10 +1,8 @@
 <p>
-  This SRFI details an API for storing and manipluating dates and times.
-  This SRFI decomposes dates and times into dates (a count of days in the
-  proleptic Gregorian calendar), clock times (time of day, independent of
-  time zone), moments (instants in TAI), timezones (a possibly dynamic
-  offset from UTC), timestamps (a date, clock time,and timezone), and
-  time deltas (measurement of elapsed time). By doing this, a Scheme
-  program can operate on days in different calendars and timestamps in
-  different timezones.
+  This SRFI details an API for storing and manipulating timezone-aware
+  dates and times. In particular, timestamps automatically handle
+  historical and periodic clock changes. Each timestamp corresponds to
+  a moment, which is an abstract object corresponding to a single moment
+  in time. Additional procedures for handling dates in the Gregorian
+  and ISO week calendar are provided.
 </p>
