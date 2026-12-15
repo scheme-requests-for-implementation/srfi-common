@@ -2500,6 +2500,6 @@
  (status draft)
  (title "Fetch-style HTTP client")
  (author "Julián Herrera")
- (see-also 18, 275)
+ (see-also 18 275)
  (keywords operating-system)
  (draft-date "2026-12-14"))
