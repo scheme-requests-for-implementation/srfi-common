@@ -53,7 +53,7 @@
           <p>This is a lesson learned from the Emacs world where it used to be that code would check to see what version of Emacs it was running on and make assumptions about the features that that particular version provided.  Unfortunately, that made the code un-portable to alternative Emacs implementations that had the required features but different version numbers.  The same lesson can be observed in old C code that assumed that such-and-such a system had particular features.  More commonly today, C programs use a configuration program that determines what libraries and functions are available, regardless of the system or compiler.  The mechanism documented in <a href="srfi-7/">SRFI 7</a> essentially provides a similar capability, while staying within Scheme code.</p>
           <p>The biggest advantage of checking for features rather than implementations is that code becomes portable to systems of which the author was unaware, assuming that they provide the features that the program requires.</p></dd>
         <dt>
-          <p>The process document mentions that different SRFIs may conflict with each other.  Won't that make it impossible for an implementation to support conflicting SRFIs?</p></dt>
+          The process document mentions that different SRFIs may conflict with each other.  Won't that make it impossible for an implementation to support conflicting SRFIs?</dt>
         <dd>Not necessarily.  See <a href="/srfi-7/">SRFI 7</a>.<a id="copyright"></a></dd>
         <dt>Does the SRFI copyright permit using a SRFI sample implementation (or a derivative of one) in my Scheme implementation?</dt>
         <dd>
