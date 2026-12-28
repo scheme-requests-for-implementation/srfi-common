@@ -1,8 +1,8 @@
 <p>
   This SRFI focuses on the introspection and type inference sides of typing / checking.
-  It provides procedures deriving types / checks for arbitrary data.
-  <code>procedure-checks-of</code> and <code>check-of</code> work with checks, as in SRFI 253.
+  It provides procedures deriving types / checks for arbitrary pieces of Scheme data.
+  <code>procedure-checks-of</code> and <code>check-of</code> work with checks / predicates, as in SRFI 253.
   <code>procedure-types-of</code> and <code>type-of</code> work with implementation-specific types.
   <code>type-&gt;check</code> allows to turn implementation-specific types into portable checks,
-  while <code>check-&gt;sexp</code> provides a way to serialize opaque checks into more readable s-expressions.
+  while <code>check-&gt;sexp</code> and <code>type-&gt;sexp</code> provide ways to serialize opaque checks / types into more readable s-expressions.
 </p>
