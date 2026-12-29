@@ -98,7 +98,7 @@
         subtree))
 
     (define (write-html-toc indent items)
-      (disp indent "<h2 id=\"toc\">Table of contents</h2>")
+      (disp indent "<h2 id=\"toc\">Table of Contents</h2>")
       (let ((uniq (unique-string-accumulator)))
         (define (link-html title-and-id)
           (let ((title (car title-and-id))
@@ -242,7 +242,7 @@ string."
 assigned."
       (with-output-to-string
         (lambda ()
-          (disp indent "<h2 id=\"toc\">Table of contents</h2>")
+          (disp indent "<h2 id=\"toc\">Table of Contents</h2>")
           (let display-list ((indent indent) (items tree))
             (disp indent "<" list-tag ">")
             (let ((indent (string-append indent "  ")))
